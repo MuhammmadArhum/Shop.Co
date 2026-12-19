@@ -1,0 +1,49 @@
+@import "tailwindcss";
+/* *{
+    padding:0;margin:0;
+}
+.body{
+    background-color: #F2F0F1 ;
+}
+
+.container{
+    height:88px;
+
+    
+
+}
+
+.nav{
+    display: flex;
+    align-items: center;
+    gap:40px;
+}
+.title{
+    margin-left: 32px;
+    font-weight: bold;
+    font-size: 32px;
+    margin-top: 22px;
+    margin-bottom: 22px;   
+}
+.navbar{
+    gap:14px;
+}
+.navbar li{
+    list-style: none;
+    display: inline-flex;
+    padding-left: 40px;
+    
+    
+}
+.Searchbox {
+background-color:#F2F0F1;
+border-radius: 62px;
+padding: 13px;
+
+}
+.Searchbox input{
+border: none;
+margin-left: 5px;
+width:577px;
+background-color: transparent;
+} */
