@@ -46,19 +46,19 @@ export default function Login() {
 
     return (
         <>
-            <div className="fixed inset-0 overflow-hidden">
-                <img className='h-full w-full object-cover object-top' src={MainPic} alt="Login Hero" />
-                <div className="absolute inset-0 flex flex-col ">
-                    <h1 className="text-4xl font-black font-[integral CF] my-5 mx-16">SHOP.CO</h1>
-                    <p className="text-6xl font-black font-[integral CF] my-5 mx-16">WELCOME TO<br /> SHOP.CO | FIND<br /> YOUR FIT</p>
+            <div className="relative min-h-screen overflow-hidden">
+                <img className='absolute inset-0 h-full w-full object-cover object-top animate-hero-image' src={MainPic} alt="Login Hero" />
+                <div className="relative flex min-h-screen flex-col px-4 sm:px-8 lg:px-16 pb-8">
+                    <h1 className="text-3xl sm:text-4xl font-black font-[integral CF] my-5 animate-fade-in-up">SHOP.CO</h1>
+                    <p className="text-3xl sm:text-5xl lg:text-6xl font-black font-[integral CF] my-5 animate-fade-in-up [animation-delay:120ms]">WELCOME TO<br /> SHOP.CO | FIND<br /> YOUR FIT</p>
 
-                    <div className="mx-16 my-5 bg-white/70 backdrop-blur-xl p-6 rounded-xl border border-white/20 shadow-lg w-117.5 h-90">
-                        <h2 className="text-2xl mx-auto items-center text-black font-[integral CF] ml-45 my-2">Login</h2>
+                    <div className="my-5 animate-fade-in-up [animation-delay:240ms] bg-white/70 backdrop-blur-xl p-6 rounded-xl border border-white/20 shadow-lg w-full max-w-[470px]">
+                        <h2 className="text-2xl text-center text-black font-[integral CF] my-2">Login</h2>
                         <div>
                             <form onSubmit={handleLogin}>
                                 {/* Error Message Display */}
                                 {error && (
-                                    <p className="text-red-600 text-sm ml-4.5 mb-2 font-medium">{error}</p>
+                                    <p className="animate-shake text-red-600 text-sm mb-2 font-medium">{error}</p>
                                 )}
 
                                 <input
@@ -66,7 +66,7 @@ export default function Login() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
-                                    className="border border-gray-400 my-2 ml-4.5 rounded-3xl pl-3 py-2 w-95"
+                                    className="border border-gray-400 my-2 w-full rounded-3xl pl-3 py-2"
                                     placeholder="Email Address"
                                 />
 
@@ -75,24 +75,24 @@ export default function Login() {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     required
-                                    className="border border-gray-400 my-2 ml-4.5 rounded-3xl pl-3 py-2 w-95"
+                                    className="border border-gray-400 my-2 w-full rounded-3xl pl-3 py-2"
                                     placeholder="Password"
                                 />
 
-                                <Link to="/ForgotPassword" className="ml-69 mt-2 block text-sm text-black hover:underline">
+                                <Link to="/ForgotPassword" className="mt-2 mb-1 block text-right text-sm text-black hover:underline">
                                    Forgot Password
                                 </Link>
 
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="bg-black text-white my-3 ml-4 rounded-3xl pl-3 py-2 w-95 disabled:bg-gray-400 cursor-pointer"
+                                    className="bg-black text-white my-3 w-full rounded-3xl pl-3 py-2 disabled:bg-gray-400 cursor-pointer"
                                 >
                                     {loading ? 'Logging in...' : 'Login'}
                                 </button>
                             </form>
 
-                            <div className="my-0.5 ml-22 flex">
+                            <div className="my-0.5 flex justify-center flex-wrap">
                                 <p>Don't have an account </p>
                                 <Link to="/Register">
                                     <p className="ml-2 font-bold underline">Sign Up</p>

@@ -27,49 +27,46 @@ export default function Topselling() {
         getProducts();
     }, []); 
 
-    if (loading) return <p>Loading products...</p>;
+    if (loading) return (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-8 lg:px-[8%] max-w-[1440px] mx-auto mt-16" aria-label="Loading products">
+            {[0, 1, 2, 3].map(i => (
+                <div key={i}>
+                    <div className="animate-shimmer aspect-square w-full rounded-3xl" />
+                    <div className="animate-shimmer h-5 w-3/4 rounded-md mt-3" />
+                    <div className="animate-shimmer h-4 w-1/2 rounded-md mt-2" />
+                </div>
+            ))}
+        </div>
+    );
 
     return (
         <>
-        <hr className="w-[1240px] mx-auto border-t border-gray-300 my-8"/>
-            <div className="">
-                <div className="justify-center items-center w-[403px] h-[158px] mx-140 mt-20">
-                    <p className="font-black font-[integral CF] text-[48px] text-center">TOP SELLING</p>
-                </div>
+            <hr className="w-[calc(100%-2rem)] max-w-[1240px] mx-auto border-t border-gray-300 my-8"/>
+            <div className="mt-14 lg:mt-20 mb-8 lg:mb-14 px-4">
+                <p className="font-black font-[integral CF] text-[32px] sm:text-[40px] lg:text-[48px] text-center">TOP SELLING</p>
             </div>
 
-            <div className="w-[295px] h-[444px] flex ml-38 gap-4 ">
-
-                
-                    {products.map(product => (
-                        <div key={product.id}>
-                            <div className=" w-[295px] h-[298px] rounded-3xl flex justify-center items-center bg-[#F0F0F0]">
-                                <img className=" object-contain w-[240px] h-[250px]" src={product.imageUrl || PLACEHOLDER_IMAGE} alt={product.name} loading="lazy" />
-                            </div>
-                            <div className="font-[Satoshi] font-black truncate w-[250px] ">
-                                <p>{product.name}</p>
-                            </div>
-                            <div className="font-[Satoshi] flex items-center gap-2">
-                             <span className="text-amber-500">
-                              {"★".repeat(Math.round(product.rating || 0))}
-                             </span>
-                             <span>
-                              ({product.rating?.toFixed(1) || '0.0'})
-                             </span>
-                            </div>
-                            <div className="font-[Satoshi] font-black">
-                                ${product.price}
-                            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-8 lg:px-[8%] max-w-[1440px] mx-auto">
+                {products.map(product => (
+                    <div key={product.id} className="group min-w-0">
+                        <div className="aspect-square w-full rounded-3xl flex justify-center items-center bg-[#F0F0F0] overflow-hidden">
+                            <img className="object-contain w-[80%] h-[80%] transition-transform duration-500 ease-out group-hover:scale-105" src={product.imageUrl || PLACEHOLDER_IMAGE} alt={product.name} loading="lazy" />
                         </div>
-                    ))}
-
-            </div>
-             <div className="border border-gray-300  rounded-4xl  justify-center items-center w-[218px] h-[52px] mx-auto">
-                        <button className="mx-20 mt-3">View All</button>
-
+                        <div className="font-[Satoshi] font-black truncate mt-2">
+                            <p>{product.name}</p>
+                        </div>
+                        <div className="font-[Satoshi] flex items-center gap-2 text-sm sm:text-base">
+                            <span className="text-amber-500">{"★".repeat(Math.round(product.rating || 0))}</span>
+                            <span>({product.rating?.toFixed(1) || '0.0'})</span>
+                        </div>
+                        <div className="font-[Satoshi] font-black">${product.price}</div>
                     </div>
-           
-        </>
+                ))}
+            </div>
 
+            <div className="mt-8 mb-4 flex justify-center px-4">
+                <button className="w-full sm:w-[218px] h-[52px] border border-gray-300 rounded-full transition-all duration-200 hover:bg-black hover:text-white active:scale-95">View All</button>
+            </div>
+        </>
     )
 }

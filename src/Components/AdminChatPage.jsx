@@ -187,7 +187,7 @@ const AdminChatPage = () => {
     const selectedUser = users.find((u) => u.id === selectedUserId);
 
     return (
-        <div style={{ background: '#F2F0F1', height: '100vh', boxSizing: 'border-box', padding: '20px', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>
+        <div className="animate-page-enter admin-chat-root" style={{ background: '#F2F0F1', height: '100vh', boxSizing: 'border-box', padding: '20px', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>
             <div className="admin-chat-container" style={{ display: 'flex', width: '100%', maxWidth: '1100px', height: 'calc(100vh - 40px)', maxHeight: '750px', background: '#FFFFFF', borderRadius: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', overflow: 'hidden', border: '1px solid #E0E0E0', boxSizing: 'border-box' }}>
 
                 {/* Sidebar: every user, existing conversations bubbled to the top */}
@@ -290,7 +290,7 @@ const AdminChatPage = () => {
                                     messages.map((msg) => {
                                         const isMe = String(msg.senderId) === String(currentUserId);
                                         return (
-                                            <div key={msg.id} style={{ display: 'flex', flexDirection: 'column', alignItems: isMe ? 'flex-end' : 'flex-start', marginBottom: '8px', boxSizing: 'border-box' }}>
+                                            <div key={msg.id} className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', alignItems: isMe ? 'flex-end' : 'flex-start', marginBottom: '8px', boxSizing: 'border-box' }}>
                                                 <div style={{ fontSize: '11px', color: '#888', marginBottom: '4px', padding: '0 4px' }}>
                                                     {isMe ? 'You' : selectedUser?.username}
                                                 </div>

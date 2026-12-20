@@ -116,13 +116,13 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-[#F2F0F1] flex flex-col items-center justify-center px-5 py-10 font-sans">
       {/* SHOP.CO Branding Header */}
-      <div className="mb-6 text-center">
+      <div className="mb-6 text-center animate-fade-in-up">
         <h1 className="text-[28px] font-black tracking-wide text-black mb-1.5">SHOP.CO</h1>
         <p className="text-[#555] text-[13px] m-0">Manage your account settings & profile</p>
       </div>
 
       {/* Profile Card Container */}
-      <div className="w-full max-w-[460px] bg-white rounded-[24px] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)] border border-[#E5E5E5] box-border">
+      <div className="w-full max-w-[460px] animate-fade-in-up [animation-delay:120ms] bg-white rounded-[24px] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)] border border-[#E5E5E5] box-border">
         <h2 className="text-[20px] font-bold text-black mb-6 text-center">
           Profile Settings
         </h2>
@@ -133,7 +133,7 @@ export default function ProfilePage() {
             <img 
               src={avatarPreview} 
               alt="Avatar Preview" 
-              className="w-[100px] h-[100px] rounded-full object-cover border-2 border-[#E0E0E0]" 
+              className="w-[100px] h-[100px] rounded-full object-cover border-2 border-[#E0E0E0] transition-transform duration-300 hover:scale-105" 
             />
             <label className="inline-block px-4 py-2 bg-[#F0F0F0] text-black rounded-[20px] text-[13px] font-semibold cursor-pointer">
               Choose Picture
@@ -171,7 +171,7 @@ export default function ProfilePage() {
           <button 
             type="submit" 
             disabled={loading} 
-            className={`mt-2 py-[14px] bg-black text-white border-none rounded-[62px] text-[15px] font-semibold transition-opacity ${
+            className={`mt-2 py-[14px] bg-black text-white border-none rounded-[62px] text-[15px] font-semibold transition-all active:scale-[0.98] ${
               loading ? 'opacity-70 cursor-not-allowed' : 'opacity-100 cursor-pointer'
             }`}
           >
@@ -181,7 +181,7 @@ export default function ProfilePage() {
 
         {/* Status Message */}
         {status && (
-          <div className={`mt-4 p-3 rounded-[12px] text-[13px] text-center font-medium ${
+          <div key={status} className={`animate-fade-in mt-4 p-3 rounded-[12px] text-[13px] text-center font-medium ${
             status.startsWith('Error') || status.startsWith('Network')
               ? 'bg-[#FEE2E2] text-[#991B1B]'
               : 'bg-[#DCFCE7] text-[#166534]'

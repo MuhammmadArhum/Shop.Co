@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 export default function Cart() {
     const [cart, setCart] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [removingId, setRemovingId] = useState(null);
     const [error, setError] = useState('');
 
     const token = localStorage.getItem('accessToken');
@@ -81,22 +82,37 @@ export default function Cart() {
 
     // 3. Remove Item Handler
     const handleRemoveItem = async (cartItemId) => {
+        // Pehle item left-slide + fade out hota hai, phir state se delete
+        setRemovingId(cartItemId);
+        await new Promise((resolve) => setTimeout(resolve, 300));
         try {
             setCart(prev => ({
                 ...prev,
                 cartItems: prev.cartItems.filter(item => item.id !== cartItemId)
             }));
+            setRemovingId(null);
 
             await axios.delete(`/api/Cart/remove/${cartItemId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
         } catch (err) {
             console.error('Failed to remove item', err);
+            setRemovingId(null);
             fetchCart();
         }
     };
 
-    if (loading) return <p className="p-10 text-center text-lg">Loading your cart...</p>;
+    if (loading) return (
+        <div className="px-4 sm:px-8 lg:px-[8%] my-10" aria-label="Loading cart">
+            <div className="animate-shimmer rounded-xl h-10 w-64 mb-8" />
+            <div className="flex flex-col lg:flex-row gap-5">
+                <div className="w-full lg:w-[58%] space-y-4">
+                    {[0, 1, 2].map(i => <div key={i} className="animate-shimmer rounded-3xl h-32" />)}
+                </div>
+                <div className="animate-shimmer rounded-4xl h-80 w-full" />
+            </div>
+        </div>
+    );
     if (error) return <p className="p-10 text-center text-red-500">{error}</p>;
 
     const cartItems = cart?.cartItems || [];
@@ -109,8 +125,8 @@ export default function Cart() {
 
     return (
         <div>
-            <hr className="w-310 mx-auto border-t border-gray-300 flex" />
-            <div className="w-26.5 h-5.5 mx-35 my-10 flex">
+            <hr className="w-[calc(100%-2rem)] max-w-310 mx-auto border-t border-gray-300" />
+            <div className="px-4 sm:px-8 lg:px-[8%] my-6 lg:my-10 flex">
                 <div className="flex gap-1.5">
                     <p className="font-[Satoshi] text-black/60">Home</p>
                     <img src={Homearrow} alt="arrow" className="w-4 h-4 pt-2" />
@@ -120,28 +136,32 @@ export default function Cart() {
                 </div>
             </div>
 
-            <div className="mx-34">
-                <p className="font-[integral CF] font-black text-[40px]">YOUR CART</p>
+            <div className="px-4 sm:px-8 lg:px-[8%]">
+                <p className="font-[integral CF] font-black text-[28px] sm:text-[40px]">YOUR CART</p>
             </div>
 
-            <div className="mx-34 my-6 flex gap-5">
+            <div className="px-4 sm:px-8 lg:px-[8%] my-6 flex flex-col lg:flex-row gap-5 max-w-[1440px] mx-auto">
                 {/* Cart Items List */}
-                <div className="w-178.75 border border-gray-300 rounded-4xl p-4">
+                <div className="w-full lg:w-[58%] border border-gray-300 rounded-4xl p-2 sm:p-4">
                     {cartItems.length === 0 ? (
                         <p className="p-10 text-center text-gray-500">Your cart is empty.</p>
                     ) : (
-                        cartItems.map(item => (
-                            <div key={item.id} className="my-3 p-4 border-b border-gray-200 last:border-none flex gap-6 items-center">
-                                <div className="w-30 h-30 rounded-3xl flex justify-center items-center bg-[#F0F0F0] overflow-hidden">
+                        cartItems.map((item, idx) => (
+                            <div
+                                key={item.id}
+                                style={{ animationDelay: `${idx * 60}ms` }}
+                                className={`group my-3 p-3 sm:p-4 border-b border-gray-200 last:border-none flex gap-3 sm:gap-6 items-center animate-fade-in-up transition-all duration-300 ease-in-out ${removingId === item.id ? 'opacity-0 -translate-x-4 scale-[0.98]' : ''}`}
+                            >
+                                <div className="w-20 h-20 sm:w-30 sm:h-30 shrink-0 rounded-3xl flex justify-center items-center bg-[#F0F0F0] overflow-hidden">
                                     <img
-                                        className="object-contain w-25 h-25"
+                                        className="object-contain w-[85%] h-[85%] transition-transform duration-500 group-hover:scale-105"
                                         src={item.product?.imageUrl || item.product?.image || "#"}
                                         alt={item.product?.name || "Product Image"}
                                     />
                                 </div>
 
-                                <div className="flex-1">
-                                    <div className="font-[Satoshi] font-black truncate w-62.5 text-lg">
+                                <div className="flex-1 min-w-0">
+                                    <div className="font-[Satoshi] font-black truncate text-base sm:text-lg">
                                         <p>{item.product?.name || 'Product'}</p>
                                     </div>
                                     <div className="font-[Satoshi] my-2 text-sm">
@@ -160,21 +180,21 @@ export default function Cart() {
                                     </div>
                                 </div>
 
-                                <div className="flex flex-col justify-between items-end h-28">
-                                    <button onClick={() => handleRemoveItem(item.id)} className="cursor-pointer">
+                                <div className="flex flex-col justify-between items-end gap-3 self-stretch">
+                                    <button onClick={() => handleRemoveItem(item.id)} className="cursor-pointer transition-transform hover:scale-110 active:scale-90">
                                         <img src={Trash} alt="Delete" className="w-5 h-5" />
                                     </button>
 
-                                    <div className="bg-[#F0F0F0] rounded-4xl px-4 py-2 flex items-center gap-4">
+                                    <div className="bg-[#F0F0F0] rounded-4xl px-3 sm:px-4 py-2 flex items-center gap-3 sm:gap-4">
                                         <button
-                                            className="text-2xl font-bold cursor-pointer"
+                                            className="text-2xl font-bold cursor-pointer transition-transform active:scale-90"
                                             onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
                                         >
                                             -
                                         </button>
                                         <p className="font-bold">{item.quantity}</p>
                                         <button
-                                            className="text-xl font-bold cursor-pointer"
+                                            className="text-xl font-bold cursor-pointer transition-transform active:scale-90"
                                             onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
                                         >
                                             +
@@ -187,7 +207,7 @@ export default function Cart() {
                 </div>
 
                 {/* Order Summary */}
-                <div className="border border-gray-300 w-full h-fit p-6 rounded-4xl">
+                <div className="border border-gray-300 w-full lg:w-[42%] h-fit p-4 sm:p-6 rounded-4xl animate-fade-in-up [animation-delay:150ms]">
                     <p className="font-[Satoshi] font-bold text-[24px]">Order Summary</p>
 
                     <div className="mt-6 space-y-4">
@@ -222,8 +242,8 @@ export default function Cart() {
                         </button>
                     </div>
 
-                    <button className="w-full bg-black text-white py-4 rounded-4xl mt-5 font-[Satoshi] font-bold cursor-pointer hover:bg-gray-800 transition">
-                        Go to Checkout &rarr;
+                    <button className="group w-full bg-black text-white py-4 rounded-4xl mt-5 font-[Satoshi] font-bold cursor-pointer hover:bg-gray-800 transition-all active:scale-[0.98]">
+                        Go to Checkout <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </button>
                 </div>
             </div>

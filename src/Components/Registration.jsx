@@ -44,24 +44,24 @@ export default function Registration() {
     };
 
     return (
-        <div className="fixed inset-0 overflow-hidden">
-            <img className='h-full w-full object-cover object-top' src={MainPic} alt="Background" />
-            <div className="absolute inset-0 flex flex-col">
-                <h1 className="text-4xl font-black font-[integral CF] my-5 mx-16">SHOP.CO</h1>
-                <p className="text-6xl font-black font-[integral CF] my-3 mx-16">
+        <div className="relative min-h-screen overflow-hidden">
+            <img className='absolute inset-0 h-full w-full object-cover object-top animate-hero-image' src={MainPic} alt="Background" />
+            <div className="relative flex min-h-screen flex-col px-4 sm:px-8 lg:px-16 pb-8">
+                <h1 className="text-3xl sm:text-4xl font-black font-[integral CF] my-5 animate-fade-in-up">SHOP.CO</h1>
+                <p className="text-3xl sm:text-5xl lg:text-6xl font-black font-[integral CF] my-3 animate-fade-in-up [animation-delay:120ms]">
                     JOIN SHOP.CO | <br />UNLOCK EXCLUSIVE <br />STYLE
                 </p>
 
-                <div className="mx-16 my-5 bg-white/70 backdrop-blur-xl p-6 rounded-xl border border-white/20 shadow-lg w-[450px]">
+                <div className="my-5 animate-fade-in-up [animation-delay:240ms] bg-white/70 backdrop-blur-xl p-6 rounded-xl border border-white/20 shadow-lg w-full max-w-[470px]">
                     <h2 className="text-2xl font-[integral CF] text-center mb-4">Register</h2>
                     
-                    {error && <p className="text-red-500 text-sm text-center mb-2">{error}</p>}
+                    {error && <p className="animate-shake text-red-500 text-sm text-center mb-2">{error}</p>}
 
                     <form onSubmit={handleSubmit}>
                         <input 
                             name="username" 
                             type="text" 
-                            className="border border-gray-400 my-2 ml-4.5 rounded-3xl pl-3 py-2 w-[380px]" 
+                            className="border border-gray-400 my-2 w-full rounded-3xl pl-3 py-2" 
                             placeholder="UserName" 
                             onChange={handleChange}
                             required
@@ -69,7 +69,7 @@ export default function Registration() {
                         <input 
                             name="email" 
                             type="email" 
-                            className="border border-gray-400 my-2 ml-4.5 rounded-3xl pl-3 py-2 w-[380px]" 
+                            className="border border-gray-400 my-2 w-full rounded-3xl pl-3 py-2" 
                             placeholder="Email Address" 
                             onChange={handleChange}
                             required
@@ -77,7 +77,7 @@ export default function Registration() {
                         <input 
                             name="password" 
                             type="password" 
-                            className="border border-gray-400 my-1 ml-4.5 rounded-3xl pl-3 py-2 w-[380px]" 
+                            className="border border-gray-400 my-1 w-full rounded-3xl pl-3 py-2" 
                             placeholder="Password" 
                             onChange={handleChange}
                             required
@@ -86,7 +86,7 @@ export default function Registration() {
                         <button 
                             type="submit" 
                             disabled={loading}
-                            className={`bg-black text-white my-4 ml-4 rounded-3xl py-2 w-[380px] ${loading ? 'opacity-50' : ''}`}
+                            className={`bg-black text-white my-4 w-full rounded-3xl py-2 ${loading ? 'opacity-50' : ''}`}
                         >
                             {loading ? "Registering..." : "Register"}
                         </button>
