@@ -168,7 +168,7 @@ const ChatPage = () => {
     const isConnected = connection?.state === 'Connected';
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-0 sm:p-6 font-sans">
+        <div className="animate-page-enter min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-0 sm:p-6 font-sans">
             <div className="w-full max-w-4xl h-screen sm:h-[85vh] bg-white sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200/80">
                 
                 {/* Header */}

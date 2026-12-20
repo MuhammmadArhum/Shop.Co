@@ -71,7 +71,7 @@ const AiChatPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-0 sm:p-6 font-sans">
+        <div className="animate-page-enter min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-0 sm:p-6 font-sans">
             <div className="w-full max-w-4xl h-screen sm:h-[85vh] bg-white sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200/80">
                 
                 {/* Header */}
@@ -116,7 +116,7 @@ const AiChatPage = () => {
                         messages.map((msg, index) => (
                             <div
                                 key={index}
-                                className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
+                                className={`animate-fade-in flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                             >
                                 <div
                                     className={`max-w-[85%] sm:max-w-[75%] p-3.5 sm:p-4 rounded-2xl shadow-xs text-sm leading-relaxed ${

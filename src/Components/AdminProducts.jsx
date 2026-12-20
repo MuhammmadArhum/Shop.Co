@@ -147,7 +147,7 @@ export default function AdminProducts() {
   const input = 'w-full px-4 py-3 rounded-[62px] border border-[#E0E0E0] bg-[#F0F0F5] text-[14px] outline-none box-border';
 
   return (
-    <div className="min-h-screen bg-[#F2F0F1] px-5 py-10 font-sans">
+    <div className="animate-page-enter min-h-screen bg-[#F2F0F1] px-4 sm:px-5 py-6 sm:py-10 font-sans">
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-[28px] font-black">Manage Products</h1>
@@ -196,8 +196,8 @@ export default function AdminProducts() {
 
         <div className="bg-white rounded-[24px] p-4">
           {products.length === 0 && <p className="p-4 text-gray-500">No products yet.</p>}
-          {products.map((p) => (
-            <div key={p.id} className="flex items-center gap-4 p-3 border-b last:border-b-0 border-[#EEE]">
+          {products.map((p, idx) => (
+            <div key={p.id} style={{ animationDelay: `${idx * 45}ms` }} className="animate-fade-in-up flex items-center gap-4 p-3 border-b last:border-b-0 border-[#EEE]">
               <img src={p.imageUrl || PLACEHOLDER_IMAGE} alt={p.name} className="w-16 h-16 rounded-xl object-cover bg-[#F0F0F0]" />
               <div className="flex-1 min-w-0">
                 <p className="font-bold truncate">{p.name}</p>
